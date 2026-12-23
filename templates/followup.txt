@@ -1,0 +1,9 @@
+Subject: Following up, $first_name
+
+Hi $first_name,
+
+[One new reason to reply, in a sentence or two.]
+
+$sender_name
+$mailing_address
+Reply STOP and I won't email you again.

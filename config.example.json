@@ -1,0 +1,10 @@
+{
+  "from": "Your Name <you@example.com>",
+  "reply_to": "you@example.com",
+  "sender_name": "Your Name",
+  "mailing_address": "123 Example St, Toronto, ON",
+  "daily_cap": 50,
+  "followup_after_days": 3,
+  "event_lookback_days": 30,
+  "seconds_between": 1
+}

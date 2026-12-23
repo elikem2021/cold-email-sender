@@ -1,0 +1,5 @@
+data/
+config.json
+contacts.csv
+.env
+__pycache__/

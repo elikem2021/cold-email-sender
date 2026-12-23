@@ -1,0 +1,11 @@
+Subject: Quick question about $company
+
+Hi $first_name,
+
+[Say why you're writing to $company in $city, in one or two sentences.]
+
+[Ask one question that's easy to answer.]
+
+$sender_name
+$mailing_address
+Reply STOP and I won't email you again.
