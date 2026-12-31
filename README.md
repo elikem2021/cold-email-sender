@@ -1,36 +1,31 @@
 # cold-email-sender
 
-A two-step cold email sender in Python, on the [Resend](https://resend.com) API. It sends a first email, waits a few days, then follows up once with people who haven't opened it. No dependencies outside the standard library.
+A two-step cold email sequence for reps, without a sales engagement platform.
 
-This is a cleaned-up version of a script I ran from cron on a Linux server. The contacts and copy here are placeholders.
+It sends a first email, waits a few days, then follows up once with people who haven't opened it. It runs on Python and the [Resend](https://resend.com) API.
 
 ## What it does
 
-- Sends up to a daily cap, then picks up where it left off the next day
-- Records every send right away, so a crash or a re-run doesn't email someone twice
-- Checks Resend for bounces and spam complaints before each run and skips those addresses. If that check fails, nothing goes out
-- Follows up once, only with people who haven't opened, clicked or opted out
-- Previews by default. It only sends with `--send`
+- Sends up to a daily cap and picks up where it left off the next day
+- Never emails the same person twice by mistake
+- Skips bounces, spam complaints and opt-outs
+- Follows up once with people who haven't opened
+- Shows a preview unless you add `--send`
 
-## Try it
+## Run it
 
 ```bash
 python3 sender.py first                       # preview with sample contacts
-python3 sender.py unsub someone@example.com   # suppress an address
-python3 -m unittest discover tests
+python3 sender.py unsub someone@example.com   # opt someone out, including reply requests
 ```
 
-To send, copy `config.example.json`, fill in your own sender and mailing address, write your templates, and set `RESEND_API_KEY`:
+To send, copy `config.example.json` to `config.json`, add your sender and mailing address, write your templates, and set `RESEND_API_KEY`:
 
 ```bash
 python3 sender.py first --send --config config.json --contacts contacts.csv
 python3 sender.py followup --send --config config.json --contacts contacts.csv
 ```
 
-## Limits
+Follow the consent rules where your contacts live, such as CASL in Canada and CAN-SPAM in the US.
 
-- Replies aren't read automatically. When someone replies STOP, run `unsub`.
-- Open tracking is unreliable, because some mail apps block it and others open everything.
-- You're responsible for consent. Check CASL in Canada and CAN-SPAM in the US before emailing anyone.
-
-Built by [Eli Agbodovie](https://www.linkedin.com/in/eli-agbodovie). MIT license.
+Built by [Eli Agbodovie](https://www.linkedin.com/in/eli-agbodovie). MIT licensed.
